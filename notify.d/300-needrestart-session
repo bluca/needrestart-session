@@ -20,6 +20,13 @@
 DBSEND='/usr/bin/dbus-send'
 test -x "$DBSEND" || exit 1
 
+. /usr/lib/needrestart/notify.d.sh
+
+if [ "$NR_NOTIFYD_DISABLE_NEEDRESTART_SESSION" = '1' ]; then
+    echo "[$0] disabled in global config" 1>&2
+    exit 1
+fi
+
 case "$NR_SESSION" in
     session*)
 	if [ -z "$(ps -Awwo uid,cmd -u "$NR_UID" --no-headers | grep needrestart-dbus-session)" ]; then
