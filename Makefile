@@ -27,4 +27,7 @@ install: all
 	mkdir -p "$(DESTDIR)/etc/needrestart/notify.d"
 	cp notify.d/300-needrestart-session "$(DESTDIR)/etc/needrestart/notify.d/"
 
+	mkdir -p "$(DESTDIR)/usr/lib/sysusers.d"
+	cp sysusers.d/needrestart-session.conf "$(DESTDIR)/usr/lib/sysusers.d/"
+
 clean:
